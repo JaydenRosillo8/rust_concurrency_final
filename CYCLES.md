@@ -5,3 +5,14 @@ Before starting this assignment, I still trying to study more about Rust since I
 
 Step 1:
 The problem is asking us to take over a program created by another developer and try and find ways to improve it. We are given 8 workers, 100 budget points, and 1,000 jobs that need to be completed. There are two types of jobs, IO jobs that cost 10 budget points and CPY jobs that cost 35. The main problems reported are that only one worker is running, the budget sometimes goes over 100 points, and jobs stop running when there is a pause between jobs arriving. Our goal is to fix these issues and improve the time it takes to complete all the jobs. 
+
+Step 2: 
+Cycle 1
+Attempt:
+I started by forking the repository and opening it in GitHub. I then ran the original tests to see what were the problems exactly. There were 10 tests that passed, 7 failed, and 1 was ignored.
+
+Consultation: 
+I looked at the results of the failed tests to try understanding the problems. Some of the failed tests had to do with the budget and jobs not being completed. I alos noticed that one worker was completing mutiple jobs one at a time.
+
+Implementation:
+I was able to figure out some of the issues by running the tests. I am still going through the code to go over it before I make changes.
