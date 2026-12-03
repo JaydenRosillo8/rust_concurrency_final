@@ -16,3 +16,13 @@ I looked at the results of the failed tests to try understanding the problems. S
 
 Implementation:
 I was able to figure out some of the issues by running the tests. I am still going through the code to go over it before I make changes.
+
+Cycle 2
+Attempt:
+I looked through solution.rs to understand why only one worker was running. I noticed the while let loop but did not understand how the lock worked.
+
+Consultation: 
+I learned that the lock was preventing other workers from receiving jobs. I needed to release the lock before running the job. 
+
+Implementation: 
+I replace the while let loop with a reuglar one and ran the tests again. The workers started to run at the same there were still 7 failed tests though. 
