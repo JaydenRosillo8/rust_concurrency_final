@@ -46,3 +46,7 @@ After doing some research, I understood that the original code only checked the 
 
 Implementation:
 I changed the pop function to find the first job that fits the available budget and worker capacity. After running the test again, I got a 1.68% improvement. I then added two tests to make sure the new scheduling method worked. I got 19 to pass, 0 failed, and 1 ignored. 
+
+Step 3:
+Jaime Carrizales:
+I reviewed Jaime's work, and I noticed we had similar approaches to fixing the problems. However, he went a different way when improving the performance. He used something called backfilling, which considers the estimated completion times of jobs. I was a little confused on how this method worked, but I understood that it allows smaller jobs to run without delaying the others. His solution had a 7.82% improvement compared to my 1.68%. This showed me that there are differents ways to go about solving the same issue and that some ways are more efficient. 
