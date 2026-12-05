@@ -26,3 +26,13 @@ I learned that the lock was preventing other workers from receiving jobs. I need
 
 Implementation: 
 I replace the while let loop with a reuglar one and ran the tests again. The workers started to run at the same there were still 7 failed tests though. 
+
+Cycle 3
+Attempt:
+I looked thorugh the code to understand why the budget was going past 100 and why it was ending early. At first I was kind of confused about how the budget was being counted and what was causing the program to stop early.
+
+Consultation:
+I learned that the budget needed to be counted when a job was assigned instead of just when it started. I also learned that an empty queue did not mean all jobs had arrived.
+
+Implementation:
+I then moved the budget calculation to on_dispatch and changed the condition in should_stop. I ran the tests after and ended up with 17 passed.
