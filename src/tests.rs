@@ -309,3 +309,46 @@ fn compare_solution_with_baseline() {
         100.0 * (baseline - candidate) / baseline
     );
 }
+
+#[test]
+fn smaller_job_can_run_first() {
+    let mut solution = Solution::default();
+
+    solution.push(WaitingTask {
+        task: tasks(1, 35).pop_front().unwrap(),
+        arrived_at: Duration::ZERO,
+    });
+
+    solution.push(WaitingTask {
+        task: tasks(1, 10).pop_front().unwrap(),
+        arrived_at: Duration::ZERO,
+    });
+
+    let free = Capacity {
+        slots: 1,
+        budget: 30,
+    };
+
+    let job = solution.pop(free, Duration::ZERO).unwrap();
+
+    assert_eq!(job.task.cpu_cost, 10);
+    assert_eq!(solution.len(), 1);
+}
+
+#[test]
+fn no_jobs_fit_available_budget() {
+    let mut solution = Solution::default();
+
+    solution.push(WaitingTask {
+        task: tasks(1, 35).pop_front().unwrap(),
+        arrived_at: Duration::ZERO,
+    });
+
+    let free = Capacity {
+        slots: 1,
+        budget: 20,
+    };
+
+    assert!(solution.pop(free, Duration::ZERO).is_none());
+    assert_eq!(solution.len(), 1);
+}

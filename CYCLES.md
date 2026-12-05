@@ -36,3 +36,13 @@ I learned that the budget needed to be counted when a job was assigned instead o
 
 Implementation:
 I then moved the budget calculation to on_dispatch and changed the condition in should_stop. I ran the tests after and ended up with 17 passed.
+
+Cycle 4
+Attempt:
+I ran the performance test and noticed that our solution was slightly slower than the baseline. I was a bit cconfused about how to improve it and how to create the appropiate tests.
+
+Consultation: 
+After doing some research, I understood that the original code only checked the first job in the queue, which led to smaller jobs to wait. I also reviewed the existing tests to better understand how to create my own. 
+
+Implementation:
+I changed the pop function to find the first job that fits the available budget and worker capacity. After running the test again, I got a 1.68% improvement. I then added two tests to make sure the new scheduling method worked. I got 19 to pass, 0 failed, and 1 ignored. 
