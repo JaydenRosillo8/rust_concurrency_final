@@ -35,18 +35,24 @@ Consultation:
 I learned that the budget needed to be counted when a job was assigned instead of just when it started. I also learned that an empty queue did not mean all jobs had arrived.
 
 Implementation:
-I then moved the budget calculation to on_dispatch and changed the condition in should_stop. I ran the tests after and ended up with 17 passed.
+I then moved the budget calculation to on_dispatch. I got 14 passed and 3 failed, and then I changed the condition in should_stop to prevent it from ending early. I ran the tests after and ended up with 17 passed, 0 failed, and 1 ignored.
 
 Cycle 4
 Attempt:
 I ran the performance test and noticed that our solution was slightly slower than the baseline. I was a bit cconfused about how to improve it and how to create the appropiate tests.
 
 Consultation: 
-After doing some research, I understood that the original code only checked the first job in the queue, which led to smaller jobs to wait. I also reviewed the existing tests to better understand how to create my own. 
+After doing some research, I understood that the original code only checked the first job in the queue, which led to smaller jobs to wait. I also reviewed the existing tests to better understand how to create my own. I also checked CLINET.md to make sure I could change the order.
 
 Implementation:
-I changed the pop function to find the first job that fits the available budget and worker capacity. After running the test again, I got a 1.68% improvement. I then added two tests to make sure the new scheduling method worked. I got 19 to pass, 0 failed, and 1 ignored. 
+I changed the pop function to find the first job that fits the available budget and worker capacity. After running the test again, I got a 1.68% improvement. I then added two tests to check if smaller jobs could be selected first and if jobs would remain waiting when there was not enough budget. I got 19 to pass, 0 failed, and 1 ignored. 
 
 Step 3:
 Jaime Carrizales:
 I reviewed Jaime's work, and I noticed we had similar approaches to fixing the problems. However, he went a different way when improving the performance. He used something called backfilling, which considers the estimated completion times of jobs. I was a little confused on how this method worked, but I understood that it allows smaller jobs to run without delaying the others. His solution had a 7.82% improvement compared to my 1.68%. This showed me that there are differents ways to go about solving the same issue and that some ways are more efficient. 
+
+Casandra Escobedo:
+After going over the work of Casandra, I noticed we also had similar approaches to fixing the original problem, but she improved the performance by separating the jobs into two queues based on cost. I was a bit confused by the method at first, but I got that she was trying to make better use of the avaliable budget. She also tried running longer jobs first but went back to the other method. Her best result was 7.28% which was also higher than mine. This gave me another idea of how to improve performance.
+
+Step 4:
+Before the assignment and at the beginning, I was a confused about how the program worked, and I was going to start, but breaking the assignment into different cycles allowed for me to focus on one problem at a time and research different approaches and try to apply them myself. I learned more about how workers run at the same time, the way locks work, and how budget is managed. I also learned how to create my own tests which I struggled with at first. After going over my teammates' work, I realized that there were different ways to improve the performance of the program. Although my percantage wasn't as high, I was still able to fix the problems and improve the performance. I still struggle with Rust, but I feel that I have a way better understanding of how to approach problems and work with existing code.
